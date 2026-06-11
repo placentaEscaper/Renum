@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+
+import os
+import glob
+
+GREEN = "\033[92m"
+RESET = "\033[0m"
+i = 1
+jpg_files = glob.glob("*.jpg")
+
+for file in sorted(jpg_files):
+    i_nulls = str(f"{i:03d}.jpg")
+    if file.endswith(".jpg"):
+        if i_nulls == file:
+            print(file)
+        else:
+            os.replace(file, i_nulls)
+            print("{} --> {}{}{}".format(file, GREEN, i_nulls, RESET))
+    i += 1
